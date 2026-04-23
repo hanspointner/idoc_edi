@@ -81,6 +81,10 @@ type InvoiceIdocData record {|
         uri: "http://Microsoft.LobServices.Sap/2007/03/Types/Idoc/3/INVOIC01//702"
     }
     InvoiceLineGroup[] E2EDP01008GRP;
+       @xmldata:Namespace {
+        uri: "http://Microsoft.LobServices.Sap/2007/03/Types/Idoc/3/INVOIC01//702"
+       }
+      E2EDS01[] E2EDS01;
 |};
 
 @xmldata:Name {value: "Receive"}
@@ -351,7 +355,7 @@ type Ns0_TAXLoop3 record {
     Ns0_TAX_3 TAX_3;
     Ns0_MOA_9 MOA_9;
 };
-
+@xmldata:Namespace {prefix: "ns0", uri: "http://schemas.microsoft.com/BizTalk/EDI/EDIFACT/2006"}
 type Ns0_LINLoop1 record {
     Ns0_LIN LIN;
     Ns0_PIA PIA?;
@@ -375,16 +379,16 @@ type Ns0_C270 record {
 type Ns0_CNT record {
     Ns0_C270 C270;
 };
-
+@xmldata:Namespace {prefix: "ns0", uri: "http://schemas.microsoft.com/BizTalk/EDI/EDIFACT/2006"}
 type Ns0_C516_13 record {
     string? C51601;
     string? C51602;
 };
-
+@xmldata:Namespace {prefix: "ns0", uri: "http://schemas.microsoft.com/BizTalk/EDI/EDIFACT/2006"}
 type Ns0_MOA_13 record {
     Ns0_C516_13 C516_13;
 };
-
+@xmldata:Namespace {prefix: "ns0", uri: "http://schemas.microsoft.com/BizTalk/EDI/EDIFACT/2006"}
 type Ns0_MOALoop4 record {
     Ns0_MOA_13 MOA_13;
 };
@@ -1310,7 +1314,7 @@ type SUNIT record {
 
 type WAERQ record {
 };
-
+@xmldata:Namespace {uri: INVOIC_NS}
 type E2EDS01 record {
     string? DATAHEADERCOLUMN_SEGNAM;
     string? DATAHEADERCOLUMN_MANDT;

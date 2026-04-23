@@ -20,12 +20,16 @@ function transform_invoice(Receive icox_xml) returns Ns0_EFACT_D01B_INVOIC => {
         where E2EDKA1003Item.PARVW == "RS" || E2EDKA1003Item.PARVW == "AG"
 
         select {NAD: {NAD01: E2EDKA1003Item.PARVW, C082: {C08201: (), C08203: ()}, C080: {C08001: ()}, C059: {C05901: ()}, NAD06: (), NAD08: (), NAD09: ()}, RFFLoop2: {RFF_2: {C506_2: {C50601: "VA", C50602: E2EDKA1003Item.PARVW == "RS" ? icox_xml.idocData.E2EDK01005?.EIGENUINR : icox_xml.idocData.E2EDK01005?.KUNDEUINR}}}},
-    CUXLoop1: {CUX: {C504: {C50401: "2", C50403: "4", C50402: icox_xml.idocData.E2EDK01005?.CURCY}}}
+    CUXLoop1: {CUX: {C504: {C50401: "2", C50403: "4", C50402: icox_xml.idocData.E2EDK01005?.CURCY}}},
+    MOALoop4: from var E2EDS01Item in icox_xml.idocData.E2EDS01
+        where E2EDS01Item.SUMID == "010"
+        select {MOA_13: {C516_13: {C51601: E2EDS01Item.SUMID, C51602: E2EDS01Item.SUMME}}}
+
 };
 
 function mapArrayToRecord1(E2EDP19002[] items) returns Ns0_C212_2 {
     Ns0_C212_2[] matches = from var item in items
-        where item.QUALF == "003" && item.IDTNR is string 
+        where item.QUALF == "003" && item.IDTNR is string
         select {
             C21201: item.IDTNR,
             C21202: "b2",
@@ -45,3 +49,4 @@ function mapArrayToRecord1(E2EDP19002[] items) returns Ns0_C212_2 {
         C21204: ""
     };
 }
+

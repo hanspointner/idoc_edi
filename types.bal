@@ -109,17 +109,19 @@ type Ns0_C002 record {
 type Ns0_C106 record {
     string? C10601;
 };
-
+@xmldata:Namespace {prefix: "ns0", uri: "http://schemas.microsoft.com/BizTalk/EDI/EDIFACT/2006"}
 type Ns0_BGM record {
     Ns0_C002 C002;
     Ns0_C106 C106;
     string? BGM03;
 };
+@xmldata:Namespace {prefix: "ns0", uri: "http://schemas.microsoft.com/BizTalk/EDI/EDIFACT/2006"}
 
 type Ns0_C507 record {
     string? C50701;
     string? C50702;
 };
+@xmldata:Namespace {prefix: "ns0", uri: "http://schemas.microsoft.com/BizTalk/EDI/EDIFACT/2006"}
 
 type Ns0_DTM record {
     Ns0_C507 C507;
@@ -156,6 +158,7 @@ type Ns0_C507_2 record {
 type Ns0_DTM_2 record {
     Ns0_C507_2 C507_2;
 };
+@xmldata:Namespace {prefix: "ns0", uri: "http://schemas.microsoft.com/BizTalk/EDI/EDIFACT/2006"}
 
 type Ns0_RFFLoop1 record {
     Ns0_RFF RFF;
@@ -174,6 +177,7 @@ type Ns0_C080 record {
 type Ns0_C059 record {
     string? C05901;
 };
+@xmldata:Namespace {prefix: "ns0", uri: "http://schemas.microsoft.com/BizTalk/EDI/EDIFACT/2006"}
 
 type Ns0_NAD record {
     string? NAD01;
@@ -413,7 +417,8 @@ type Ns0_TAXLoop5 record {
     Ns0_TAX_5 TAX_5;
     Ns0_MOA_14[] MOA_14;
 };
-
+@xmldata:Name {value: "EFACT_D01B_INVOIC"}
+@xmldata:Namespace {prefix: "ns0", uri: "http://schemas.microsoft.com/BizTalk/EDI/EDIFACT/2006"}
 type Ns0_EFACT_D01B_INVOIC record {
     UNH UNH;
     Ns0_BGM BGM;

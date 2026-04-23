@@ -28,7 +28,7 @@ function mapArrayToRecord1(E2EDP19002[] items) returns Ns0_C212_2 {
         where item.QUALF == "003" && item.IDTNR is string 
         select {
             C21201: item.IDTNR,
-            C21202: "b",
+            C21202: "b2",
             "C21203": "SRV",
             C21204: "9",
             "C21205": "1"

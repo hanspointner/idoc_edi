@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Ballerina generates this directory during the compilation of a package.
 # It contains compiler-generated artifacts and the final executable if this is an application package.
 target/
@@ -9,3 +10,6 @@ generated/
 # Contains configuration values used during development time.
 # See https://ballerina.io/learn/provide-values-to-configurable-variables/ for more details.
 Config.toml
+=======
+
+>>>>>>> 7573507955d4e2f0ab15454fb9eeed7bb70b29e5

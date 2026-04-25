@@ -23,7 +23,8 @@ function transform_invoice(Receive icox_xml) returns Ns0_EFACT_D01B_INVOIC => {
     CUXLoop1: {CUX: {C504: {C50401: "2", C50403: "4", C50402: icox_xml.idocData.E2EDK01005?.CURCY}}},
     MOALoop4: from var E2EDS01Item in icox_xml.idocData.E2EDS01
         where E2EDS01Item.SUMID == "010"
-        select {MOA_13: {C516_13: {C51601: E2EDS01Item.SUMID, C51602: E2EDS01Item.SUMME}}}
+        select {MOA_13: {C516_13: {C51601: E2EDS01Item.SUMID, C51602: E2EDS01Item.SUMME}}},
+    TAXLoop5: [mapArrayToRecord2(icox_xml.idocData.E2EDS01), mapArrayToRecord3(icox_xml.idocData.E2EDS01)]
 
 };
 
